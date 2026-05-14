@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portafolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f6f3ee;--ink:#18150f;--muted:#9b9690;--border:#e2ddd6;
+  --accent:#b89a6e;--accent2:#7a6248;--white:#fff;--red:#c0392b;
+  --card:#fff;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Syne',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+/* NOISE */
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");pointer-events:none;z-index:9998}
+
+/* ── HERO ── */
+.hero{padding:clamp(3rem,6vw,5rem) clamp(1.5rem,5vw,5rem) 2.5rem;border-bottom:1px solid var(--border)}
+.eyebrow{font-size:.6rem;text-transform:uppercase;letter-spacing:.22em;color:var(--accent2);margin-bottom:1rem}
+.hero-grid{display:grid;grid-template-columns:1fr auto;align-items:end;gap:2rem}
+.hero-name{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,9vw,7rem);font-weight:300;line-height:.9;color:var(--ink)}
+.hero-name em{font-style:italic;color:var(--accent2)}
+.hero-sub{font-size:.75rem;color:var(--muted);line-height:1.8;max-width:340px;margin-top:1.2rem}
+.hero-num{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,7vw,5.5rem);font-weight:300;color:var(--border);line-height:1;text-align:right}
+.hero-num-label{font-size:.55rem;text-transform:uppercase;letter-spacing:.15em;color:var(--muted);text-align:right}
+.hero-edit-row{display:flex;gap:.6rem;margin-top:1.5rem;flex-wrap:wrap}
+
+/* ── PROFILE EDIT ── */
+.profile-pill{font-family:'Syne',sans-serif;font-size:.6rem;text-transform:uppercase;letter-spacing:.12em;padding:.4rem 1rem;border:1px solid var(--border);background:none;color:var(--muted);cursor:pointer;border-radius:100px;transition:all .2s}
+.profile-pill:hover{border-color:var(--accent);color:var(--accent2)}
+
+/* ── NAV ── */
+nav{padding:.7rem clamp(1.5rem,5vw,5rem);display:flex;gap:.8rem;align-items:center;border-bottom:1px solid var(--border);background:rgba(246,243,238,.93);backdrop-filter:blur(14px);position:sticky;top:0;z-index:90;flex-wrap:wrap}
+.nav-links{display:flex;gap:.35rem;flex:1;flex-wrap:wrap;overflow:hidden}
+.nav-link{font-size:.6rem;text-transform:uppercase;letter-spacing:.12em;padding:.38rem .85rem;border:1px solid transparent;color:var(--muted);cursor:pointer;transition:all .2s;background:none;border-radius:100px;white-space:nowrap}
+.nav-link:hover,.nav-link.active{border-color:var(--accent);color:var(--accent2);background:rgba(184,154,110,.08)}
+.btn-new{font-family:'Syne',sans-serif;font-size:.6rem;text-transform:uppercase;letter-spacing:.12em;padding:.45rem 1.1rem;background:var(--ink);color:var(--bg);border:none;cursor:pointer;transition:background .2s;border-radius:100px;white-space:nowrap}
+.btn-new:hover{background:var(--accent2)}
+
+/* ── MAIN ── */
+main{padding:clamp(2rem,5vw,4rem) clamp(1.5rem,5vw,5rem)}
+
+/* ── PROJECT BLOCK ── */
+.proj{margin-bottom:5rem;animation:fadeUp .45s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.proj-row{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem}
+.proj-idx{font-family:'Cormorant Garamond',serif;font-size:.85rem;color:var(--accent);flex-shrink:0;width:1.8rem}
+.proj-line{flex:1;height:1px;background:var(--border)}
+.proj-ctrl{display:flex;gap:.4rem}
+.ib{width:30px;height:30px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);background:none;color:var(--muted);cursor:pointer;font-size:.75rem;border-radius:50%;transition:all .18s}
+.ib:hover{border-color:var(--accent);color:var(--accent2);background:rgba(184,154,110,.1)}
+.ib.del:hover{border-color:var(--red);color:var(--red);background:rgba(192,57,43,.07)}
+.proj-info{display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:start;margin-bottom:1.4rem}
+.proj-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,3.5vw,2.8rem);font-weight:600;line-height:1.05}
+.proj-desc{font-size:.73rem;color:var(--muted);line-height:1.75;max-width:380px;margin-top:.4rem}
+.proj-tags{margin-top:.7rem;display:flex;flex-wrap:wrap;gap:.35rem}
+.tag{font-size:.55rem;text-transform:uppercase;letter-spacing:.1em;padding:.22rem .65rem;border:1px solid var(--border);color:var(--muted);border-radius:100px}
+.proj-counter{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;color:var(--border);text-align:right;line-height:1}
+.proj-counter span{display:block;font-family:'Syne',sans-serif;font-size:.52rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:400}
+
+/* ── GALLERY ── */
+.gallery{display:grid;gap:.5rem}
+.gallery[data-count="1"]{grid-template-columns:1fr}
+.gallery[data-count="2"]{grid-template-columns:1fr 1fr}
+.gallery[data-count="3"]{grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr}
+.gallery[data-count="3"] .gi:first-child{grid-row:span 2}
+.gallery:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]){grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.gi{position:relative;overflow:hidden;background:var(--border);cursor:pointer;border-radius:3px}
+.gi::after{content:'';display:block;padding-bottom:66%}
+.gi img,.gi video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.25,.46,.45,.94)}
+.gi:hover img,.gi:hover video{transform:scale(1.06)}
+.gi-ov{position:absolute;inset:0;background:rgba(24,21,15,0);display:flex;align-items:center;justify-content:center;transition:background .3s;z-index:2}
+.gi:hover .gi-ov{background:rgba(24,21,15,.32)}
+.gi-ic{color:#fff;font-size:1.2rem;opacity:0;transform:scale(.8);transition:all .25s}
+.gi:hover .gi-ic{opacity:1;transform:scale(1)}
+.gi-badge{position:absolute;top:.5rem;left:.5rem;background:rgba(24,21,15,.65);color:#fff;font-size:.5rem;text-transform:uppercase;letter-spacing:.1em;padding:.18rem .5rem;border-radius:100px;z-index:3}
+.gal-foot{margin-top:.5rem;display:flex;gap:.5rem;align-items:center}
+.add-media-btn{font-family:'Syne',sans-serif;font-size:.58rem;text-transform:uppercase;letter-spacing:.12em;padding:.4rem .9rem;border:1px dashed var(--border);background:none;color:var(--muted);cursor:pointer;transition:all .2s;border-radius:100px}
+.add-media-btn:hover{border-color:var(--accent);color:var(--accent2);border-style:solid}
+.gal-empty{height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px dashed var(--border);border-radius:3px;color:var(--muted);font-size:.68rem;gap:.4rem}
+
+/* ── EMPTY STATE ── */
+.empty{padding:7rem 2rem;text-align:center}
+.empty-glyph{font-family:'Cormorant Garamond',serif;font-size:7rem;font-weight:300;color:var(--border);line-height:1}
+.empty h2{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;margin:.4rem 0}
+.empty p{font-size:.72rem;color:var(--muted);margin-bottom:1.8rem}
+
+/* ── OVERLAY ── */
+.ov{display:none;position:fixed;inset:0;background:rgba(24,21,15,.72);z-index:1000;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(6px)}
+.ov.on{display:flex}
+.modal{background:var(--white);width:100%;max-width:520px;padding:2.5rem;position:relative;animation:mIn .25s ease;border-radius:5px;max-height:90vh;overflow-y:auto}
+@keyframes mIn{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:600;margin-bottom:1.8rem;color:var(--ink)}
+.modal-close{position:absolute;top:1.1rem;right:1.1rem;background:none;border:none;font-size:1.1rem;color:var(--muted);cursor:pointer}
+.modal-close:hover{color:var(--ink)}
+.fg{margin-bottom:1.1rem}
+label{display:block;font-size:.58rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:.4rem}
+input[type=text],textarea{width:100%;border:1px solid var(--border);background:var(--bg);color:var(--ink);font-family:'Syne',sans-serif;font-size:.8rem;padding:.6rem .85rem;outline:none;transition:border-color .2s;border-radius:3px}
+input[type=text]:focus,textarea:focus{border-color:var(--accent)}
+textarea{resize:vertical;min-height:70px}
+.dz{border:1px dashed var(--border);padding:2rem 1rem;text-align:center;cursor:pointer;transition:all .2s;border-radius:3px;color:var(--muted);font-size:.7rem;line-height:1.8}
+.dz:hover,.dz.on{border-color:var(--accent);color:var(--accent2);background:rgba(184,154,110,.04);border-style:solid}
+.dz-icon{font-size:1.6rem;margin-bottom:.3rem}
+.prev-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.35rem;margin-top:.7rem}
+.prev-item{position:relative;aspect-ratio:1;overflow:hidden;border-radius:2px;background:var(--border)}
+.prev-item img,.prev-item video{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.prev-rm{position:absolute;top:2px;right:2px;background:rgba(24,21,15,.7);border:none;color:#fff;font-size:.55rem;padding:2px 5px;cursor:pointer;border-radius:2px}
+.modal-actions{display:flex;gap:.7rem;justify-content:flex-end;margin-top:1.8rem}
+.btn-cancel{font-family:'Syne',sans-serif;font-size:.6rem;text-transform:uppercase;letter-spacing:.12em;padding:.55rem 1.1rem;border:1px solid var(--border);background:none;color:var(--muted);cursor:pointer;transition:all .2s;border-radius:100px}
+.btn-cancel:hover{border-color:var(--ink);color:var(--ink)}
+.btn-save{font-family:'Syne',sans-serif;font-size:.6rem;text-transform:uppercase;letter-spacing:.12em;padding:.55rem 1.3rem;background:var(--ink);color:var(--bg);border:none;cursor:pointer;transition:background .2s;border-radius:100px}
+.btn-save:hover{background:var(--accent2)}
+
+/* ── LIGHTBOX ── */
+.lb{display:none;position:fixed;inset:0;background:rgba(10,8,5,.97);z-index:2000;align-items:center;justify-content:center}
+.lb.on{display:flex}
+.lb-media img,.lb-media video{max-width:88vw;max-height:88vh;object-fit:contain;border-radius:2px}
+.lb-x{position:fixed;top:1.2rem;right:1.8rem;background:none;border:none;color:rgba(255,255,255,.35);font-size:1.4rem;cursor:pointer;transition:color .2s}
+.lb-x:hover{color:#fff}
+.lb-nav{position:fixed;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.5);font-size:1.3rem;width:42px;height:42px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;border-radius:3px}
+.lb-nav:hover{background:rgba(184,154,110,.15);border-color:var(--accent);color:var(--accent)}
+.lb-prev{left:1rem}.lb-next{right:1rem}
+.lb-cap{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%);font-size:.6rem;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:.1em;white-space:nowrap}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+
+/* ── RESPONSIVE ── */
+@media(max-width:640px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-num,.hero-num-label{display:none}
+  .proj-info{grid-template-columns:1fr}
+  .proj-counter{display:none}
+  .gallery[data-count="3"]{grid-template-columns:1fr 1fr}
+  .gallery[data-count="3"] .gi:first-child{grid-row:auto}
+  .prev-grid{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="eyebrow">Portafolio Creativo</p>
+  <div class="hero-grid">
+    <div>
+      <h1 class="hero-name" id="heroName">Tu <em>Nombre</em></h1>
+      <p class="hero-sub" id="heroBio">Diseñador · Fotógrafo · Creativo</p>
+      <div class="hero-edit-row">
+        <button class="profile-pill" onclick="openProfile()">✎ Editar perfil</button>
+      </div>
+    </div>
+    <div>
+      <div class="hero-num" id="heroCnt">00</div>
+      <div class="hero-num-label">Proyectos</div>
+    </div>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-links" id="navLinks"></div>
+  <button class="btn-new" onclick="openAdd()">+ Proyecto</button>
+</nav>
+
+<!-- CONTENT -->
+<main id="main"></main>
+
+<!-- MODAL -->
+<div class="ov" id="ov">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-title" id="mTitle">Nuevo Proyecto</div>
+
+    <div class="fg">
+      <label>Nombre *</label>
+      <input type="text" id="fName" placeholder="Ej: Branding — Estudio Norte">
+    </div>
+    <div class="fg">
+      <label>Descripción</label>
+      <textarea id="fDesc" placeholder="Cuéntanos sobre este trabajo..."></textarea>
+    </div>
+    <div class="fg">
+      <label>Etiquetas (separadas por coma)</label>
+      <input type="text" id="fTags" placeholder="Fotografía, Diseño, 2024">
+    </div>
+    <div class="fg">
+      <label>Fotos y Videos</label>
+      <div class="dz" id="dz">
+        <div class="dz-icon">⊕</div>
+        Arrastra archivos aquí · o haz clic para seleccionar<br>
+        <small style="opacity:.5;font-size:.6rem">Imágenes y videos · sin límite de archivos</small>
+      </div>
+      <input type="file" id="fi" multiple accept="image/*,video/*" style="display:none">
+      <div class="prev-grid" id="prevGrid"></div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+      <button class="btn-save" onclick="saveProj()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE MODAL -->
+<div class="ov" id="profOv">
+  <div class="modal">
+    <button class="modal-close" onclick="closeProfModal()">✕</button>
+    <div class="modal-title">Editar Perfil</div>
+    <div class="fg">
+      <label>Nombre</label>
+      <input type="text" id="pName" placeholder="Tu Nombre">
+    </div>
+    <div class="fg">
+      <label>Descripción / Profesión</label>
+      <textarea id="pBio" placeholder="Diseñador · Fotógrafo · Creativo"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeProfModal()">Cancelar</button>
+      <button class="btn-save" onclick="saveProfile()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb" onclick="closeLB()">
+  <button class="lb-x" onclick="closeLB()">✕</button>
+  <button class="lb-nav lb-prev" onclick="event.stopPropagation();navLB(-1)">‹</button>
+  <div class="lb-media" id="lbMedia" onclick="event.stopPropagation()"></div>
+  <button class="lb-nav lb-next" onclick="event.stopPropagation();navLB(1)">›</button>
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<script>
+const S = k => localStorage.getItem(k);
+const W = (k,v) => localStorage.setItem(k, JSON.stringify(v));
+
+let projects = JSON.parse(S('pf3_projects') || '[]');
+let profile = JSON.parse(S('pf3_profile') || '{"name":"Tu Nombre","bio":"Diseñador · Fotógrafo · Creativo"}');
+let pending = [];
+let editId = null;
+let lbAll = [], lbIdx = 0;
+
+function persist() { W('pf3_projects', projects); }
+
+// ── RENDER ──
+function render() {
+  // hero
+  document.getElementById('heroName').innerHTML = formatName(profile.name);
+  document.getElementById('heroBio').textContent = profile.bio;
+  document.getElementById('heroCnt').textContent = String(projects.length).padStart(2,'0');
+
+  // nav
+  document.getElementById('navLinks').innerHTML = projects.map(p =>
+    `<button class="nav-link" onclick="jumpTo('${p.id}')">${p.name}</button>`
+  ).join('');
+
+  // main
+  const main = document.getElementById('main');
+  if (!projects.length) {
+    main.innerHTML = `<div class="empty">
+      <div class="empty-glyph">∅</div>
+      <h2>Sin proyectos aún</h2>
+      <p>Crea tu primer proyecto y muestra tu trabajo al mundo.</p>
+      <button class="btn-new" onclick="openAdd()">+ Primer Proyecto</button>
+    </div>`;
+    return;
+  }
+
+  main.innerHTML = projects.map((p, i) => {
+    const media = p.media || [];
+    const shown = media.slice(0, 6);
+    const cnt = Math.min(shown.length, 6);
+    const tagsHtml = (p.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('');
+
+    const galleryHtml = cnt === 0
+      ? `<div class="gal-empty">Sin archivos — haz clic en "+" para agregar</div>`
+      : `<div class="gallery" data-count="${cnt}">
+          ${shown.map((m,mi)=>{
+            const isV = m.type==='video';
+            return `<div class="gi" onclick="openLB('${p.id}',${mi})">
+              ${isV?`<video src="${m.url}" muted loop playsinline></video>`:`<img src="${m.url}" alt="">`}
+              ${isV?`<div class="gi-badge">Video</div>`:''}
+              <div class="gi-ov"><div class="gi-ic">${isV?'▶':'⤢'}</div></div>
+            </div>`;
+          }).join('')}
+        </div>
+        <div class="gal-foot">
+          <button class="add-media-btn" onclick="openAddMedia('${p.id}')">+ Agregar archivos</button>
+          ${media.length>6?`<span style="font-size:.6rem;color:var(--muted)">+${media.length-6} más</span>`:''}
+        </div>`;
+
+    return `<div class="proj" id="proj-${p.id}">
+      <div class="proj-row">
+        <div class="proj-idx">0${i+1}</div>
+        <div class="proj-line"></div>
+        <div class="proj-ctrl">
+          <button class="ib" title="Agregar medios" onclick="openAddMedia('${p.id}')">+</button>
+          <button class="ib" title="Editar" onclick="openEdit('${p.id}')">✎</button>
+          <button class="ib del" title="Eliminar" onclick="delProj('${p.id}')">✕</button>
+        </div>
+      </div>
+      <div class="proj-info">
+        <div>
+          <div class="proj-title">${p.name}</div>
+          ${p.desc?`<div class="proj-desc">${p.desc}</div>`:''}
+          ${tagsHtml?`<div class="proj-tags">${tagsHtml}</div>`:''}
+        </div>
+        <div class="proj-counter">${String(media.length).padStart(2,'0')}<span>Archivos</span></div>
+      </div>
+      ${galleryHtml}
+    </div>`;
+  }).join('');
+}
+
+function formatName(n) {
+  const parts = n.trim().split(' ');
+  if (parts.length < 2) return n;
+  const last = parts.pop();
+  return `${parts.join(' ')} <em>${last}</em>`;
+}
+
+function jumpTo(id) { document.getElementById('proj-'+id)?.scrollIntoView({behavior:'smooth',block:'start'}); }
+
+// ── PROFILE ──
+function openProfile() {
+  document.getElementById('pName').value = profile.name;
+  document.getElementById('pBio').value = profile.bio;
+  document.getElementById('profOv').classList.add('on');
+}
+function closeProfModal() { document.getElementById('profOv').classList.remove('on'); }
+function saveProfile() {
+  profile.name = document.getElementById('pName').value.trim() || profile.name;
+  profile.bio = document.getElementById('pBio').value.trim() || profile.bio;
+  W('pf3_profile', profile);
+  render(); closeProfModal();
+}
+
+// ── MODAL ──
+function openAdd() {
+  editId = null; pending = [];
+  document.getElementById('mTitle').textContent = 'Nuevo Proyecto';
+  document.getElementById('fName').value = '';
+  document.getElementById('fDesc').value = '';
+  document.getElementById('fTags').value = '';
+  document.getElementById('prevGrid').innerHTML = '';
+  document.getElementById('ov').classList.add('on');
+}
+function openEdit(id) {
+  const p = projects.find(x=>x.id===id);
+  editId = id; pending = [...(p.media||[])];
+  document.getElementById('mTitle').textContent = 'Editar Proyecto';
+  document.getElementById('fName').value = p.name;
+  document.getElementById('fDesc').value = p.desc||'';
+  document.getElementById('fTags').value = (p.tags||[]).join(', ');
+  renderPrev();
+  document.getElementById('ov').classList.add('on');
+}
+function openAddMedia(id) {
+  const p = projects.find(x=>x.id===id);
+  editId = id; pending = [...(p.media||[])];
+  document.getElementById('mTitle').textContent = `Archivos — ${p.name}`;
+  document.getElementById('fName').value = p.name;
+  document.getElementById('fDesc').value = p.desc||'';
+  document.getElementById('fTags').value = (p.tags||[]).join(', ');
+  renderPrev();
+  document.getElementById('ov').classList.add('on');
+}
+function closeModal() { document.getElementById('ov').classList.remove('on'); editId=null; pending=[]; }
+
+function saveProj() {
+  const name = document.getElementById('fName').value.trim();
+  if (!name) { alert('El nombre es obligatorio.'); return; }
+  const desc = document.getElementById('fDesc').value.trim();
+  const tags = document.getElementById('fTags').value.split(',').map(t=>t.trim()).filter(Boolean);
+  if (editId) {
+    const p = projects.find(x=>x.id===editId);
+    Object.assign(p, {name, desc, tags, media:[...pending]});
+  } else {
+    projects.push({id:'p'+Date.now(), name, desc, tags, media:[...pending]});
+  }
+  persist(); render(); closeModal();
+}
+
+function delProj(id) {
+  if (!confirm('¿Eliminar este proyecto?')) return;
+  projects = projects.filter(p=>p.id!==id);
+  persist(); render();
+}
+
+// ── FILE UPLOAD ──
+const dz = document.getElementById('dz');
+const fi = document.getElementById('fi');
+dz.addEventListener('click', ()=>fi.click());
+dz.addEventListener('dragover', e=>{ e.preventDefault(); dz.classList.add('on'); });
+dz.addEventListener('dragleave', ()=>dz.classList.remove('on'));
+dz.addEventListener('drop', e=>{ e.preventDefault(); dz.classList.remove('on'); handleFiles(e.dataTransfer.files); });
+fi.addEventListener('change', e=>{ handleFiles(e.target.files); e.target.value=''; });
+
+function handleFiles(files) {
+  Array.from(files).forEach(f=>{
+    const r = new FileReader();
+    r.onload = ev => {
+      pending.push({url:ev.target.result, type:f.type.startsWith('video')?'video':'image', name:f.name});
+      renderPrev();
+    };
+    r.readAsDataURL(f);
+  });
+}
+
+function renderPrev() {
+  document.getElementById('prevGrid').innerHTML = pending.map((m,i)=>{
+    const el = m.type==='video'
+      ? `<video src="${m.url}" muted style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>`
+      : `<img src="${m.url}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`;
+    return `<div class="prev-item">${el}<button class="prev-rm" onclick="rmMedia(${i})">✕</button></div>`;
+  }).join('');
+}
+
+function rmMedia(i) { pending.splice(i,1); renderPrev(); }
+
+// ── LIGHTBOX ──
+function openLB(pid, idx) {
+  lbAll = projects.find(x=>x.id===pid).media;
+  lbIdx = idx; showLB();
+  document.getElementById('lb').classList.add('on');
+}
+function showLB() {
+  const m = lbAll[lbIdx];
+  document.getElementById('lbMedia').innerHTML = m.type==='video'
+    ? `<video src="${m.url}" controls autoplay></video>`
+    : `<img src="${m.url}" alt="">`;
+  document.getElementById('lbCap').textContent = `${lbIdx+1} / ${lbAll.length}`;
+}
+function navLB(d) { lbIdx=(lbIdx+d+lbAll.length)%lbAll.length; showLB(); }
+function closeLB() { document.getElementById('lb').classList.remove('on'); document.getElementById('lbMedia').innerHTML=''; }
+
+document.addEventListener('keydown', e=>{
+  if (e.key==='Escape') { closeLB(); closeModal(); closeProfModal(); }
+  if (e.key==='ArrowLeft') navLB(-1);
+  if (e.key==='ArrowRight') navLB(1);
+});
+
+render();
+</script>
+</body>
+</html>
